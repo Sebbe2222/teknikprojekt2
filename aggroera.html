@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Äggröra</title>
+
+  <style>
+    body { font-family: Arial; background: #f0f8ff; }
+    .container {
+      max-width: 600px; margin: auto; background: white; padding: 20px;
+      margin-top: 40px; border-radius: 15px; box-shadow: 0 0 10px gray; text-align: center;
+    }
+    img { width: 100%; border-radius: 10px; }
+    .stars span, .fav { font-size: 25px; cursor: pointer; }
+    a {
+      display: inline-block; margin-top: 20px; padding: 10px;
+      background: darkblue; color: white; text-decoration: none; border-radius: 10px;
+    }
+  </style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🍳 Äggröra</h1>
+<span class="fav" onclick="fav(this)">🤍</span>
+
+<img src="https://via.placeholder.com/600">
+
+<h2>Ingredienser</h2>
+<ul>
+  <li>3 ägg</li>
+  <li>1 msk smör</li>
+  <li>Salt</li>
+  <li>Peppar</li>
+</ul>
+
+<h2>Gör så här</h2>
+<ol>
+  <li>Knäck äggen i en skål</li>
+  <li>Vispa ihop</li>
+  <li>Smält smör i en panna</li>
+  <li>Häll i äggen och rör om</li>
+  <li>Stek tills krämigt</li>
+</ol>
+
+<h2>Betyg</h2>
+<div class="stars">
+  <span onclick="rate(1)">⭐</span>
+  <span onclick="rate(2)">⭐</span>
+  <span onclick="rate(3)">⭐</span>
+  <span onclick="rate(4)">⭐</span>
+  <span onclick="rate(5)">⭐</span>
+</div>
+
+<a href="index.html">← Tillbaka</a>
+
+</div>
+
+<script>
+function fav(el) {
+  el.textContent = el.textContent === "🤍" ? "❤️" : "🤍";
+}
+function rate(n) {
+  alert("Du gav " + n + " stjärnor ⭐");
+}
+</script>
+
+</body>
+</html>

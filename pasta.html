@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pasta</title>
+
+  <style>
+    body { font-family: Arial; background: #f0f8ff; }
+    .container {
+      max-width: 600px; margin: auto; background: white; padding: 20px;
+      margin-top: 40px; border-radius: 15px; box-shadow: 0 0 10px gray; text-align: center;
+    }
+    img { width: 100%; border-radius: 10px; }
+    .stars span, .fav { font-size: 25px; cursor: pointer; }
+    a {
+      display: inline-block; margin-top: 20px; padding: 10px;
+      background: darkblue; color: white; text-decoration: none; border-radius: 10px;
+    }
+  </style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🍝 Pasta</h1>
+<span class="fav" onclick="fav(this)">🤍</span>
+
+<img src="https://via.placeholder.com/600">
+
+<h2>Ingredienser</h2>
+<ul>
+  <li>Pasta</li>
+  <li>Vatten</li>
+  <li>Salt</li>
+</ul>
+
+<h2>Instruktioner</h2>
+<ol>
+  <li>Koka upp vatten</li>
+  <li>Lägg i pasta</li>
+  <li>Koka i 8–10 minuter</li>
+</ol>
+
+<h2>Betyg</h2>
+<div class="stars">
+  <span onclick="rate(1)">⭐</span>
+  <span onclick="rate(2)">⭐</span>
+  <span onclick="rate(3)">⭐</span>
+  <span onclick="rate(4)">⭐</span>
+  <span onclick="rate(5)">⭐</span>
+</div>
+
+<a href="index.html">← Tillbaka</a>
+
+</div>
+
+<script>
+function fav(el) {
+  el.textContent = el.textContent === "🤍" ? "❤️" : "🤍";
+}
+function rate(n) {
+  alert("Du gav " + n + " stjärnor ⭐");
+}
+</script>
+
+</body>
+</html>

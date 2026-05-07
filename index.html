@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Min Matsida PRO</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      transition: 0.4s;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    }
+
+    .dark {
+      background: linear-gradient(135deg, #1a1a1a, #000000);
+      color: white;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-top: 20px;
+    }
+
+    button, input {
+      padding: 10px;
+      border-radius: 10px;
+      margin: 10px;
+      border: none;
+    }
+
+    input {
+      width: 250px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .card {
+      width: 220px;
+      padding: 20px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.3);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      position: relative;
+      transition: 0.4s;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .dark .card {
+      background: rgba(30,30,30,0.5);
+    }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.07);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    .icon {
+      font-size: 70px;
+      margin: 15px 0;
+      transition: 0.3s;
+    }
+
+    .card:hover .icon {
+      transform: scale(1.3) rotate(5deg);
+    }
+
+    .btn {
+      display: block;
+      margin-top: 10px;
+      padding: 10px;
+      background: linear-gradient(45deg, #0a1a8f, #3a5bff);
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .fav {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .stars {
+      margin-top: 5px;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🍽️ Min Matsida</h1>
+
+<button onclick="toggleMode()">🌙 Dark Mode</button><br>
+<input type="text" placeholder="Sök maträtt..." onkeyup="search()">
+
+<div class="container">
+
+  <!-- ALLA 8 RECEPT -->
+
+  <div class="card">
+    <span class="fav" onclick="fav(this,'pasta')">🤍</span>
+    <div class="icon">🍝</div>
+    <div class="stars" onclick="rate(this,'pasta')">⭐⭐⭐⭐⭐</div>
+    <a class="btn" href="pasta.html">Pasta</a>
+  </div>
+
+  <div class="card">
+    <span class="fav" onclick="fav(this,'pannkakor')">🤍</span>
+    <div class="icon">🥞</div>
+    <div class="stars" onclick="rate(this,'pannkakor')">⭐⭐⭐⭐⭐</div>
+    <a class="btn" href="pannkakor.html">Pannkakor</a>
+  </div>
+
+  <div class="card">
+    <span class="fav" onclick="fav(this,'aggroera')">🤍</span>
+    <div class="icon">🍳</div>
+    <div class="stars" onclick="rate(this,'aggroera')">⭐⭐⭐⭐⭐</div>
+    <a class="btn" href="aggroera.html">Äggröra</a>
+  </div>
+
+  <div class="card">
+    <span class="fav" onclick="fav(this,'milkshake')">🤍</span>
+    <div class="icon">🥤</div>
+    <div class="stars" onclick="rate(this,'milkshake')">⭐⭐⭐⭐⭐</div>
+    <a class="btn" href="bananmilkshake.html">Bananmilkshake</a>
+  </div>
+
+  <div class="card">
+    <span class="fav" onclick="fav(this,'pizza')">🤍</span>
+    <div class="icon">🍕</div>
+    <div class="stars" onclick="rate(this,'pizza')">⭐⭐⭐⭐⭐</div>
+    <a class="btn" href="pizza.html">Pizza</a>
+  </div>
+
+  <div class="card">
+    <span class="fav" onclick="fav(this,'burger')">🤍</span>
+    <div class="icon">🍔</div>
+    <div class="stars" onclick="rate(this,'burger')">⭐⭐⭐⭐⭐</div>
+    <a class="btn" href="hamburgare.html">Hamburgare</a>
+  </div>
+
+  <div class="card">
+    <span class="fav" onclick="fav(this,'sallad')">🤍</span>
+    <div class="icon">🥗</div>
+    <div class="stars" onclick="rate(this,'sallad')">⭐⭐⭐⭐⭐</div>
+    <a class="btn" href="sallad.html">Sallad</a>
+  </div>
+
+  <div class="card">
+    <span class="fav" onclick="fav(this,'smoothie')">🤍</span>
+    <div class="icon">🍓</div>
+    <div class="stars" onclick="rate(this,'smoothie')">⭐⭐⭐⭐⭐</div>
+    <a class="btn" href="smoothie.html">Smoothie</a>
+  </div>
+
+</div>
+
+<script>
+function toggleMode() {
+  document.body.classList.toggle("dark");
+}
+
+function search() {
+  let input = document.querySelector("input").value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    let text = card.innerText.toLowerCase();
+    card.style.display = text.includes(input) ? "block" : "none";
+  });
+}
+
+function fav(el, name) {
+  if (el.textContent === "🤍") {
+    el.textContent = "❤️";
+    localStorage.setItem(name, "fav");
+  } else {
+    el.textContent = "🤍";
+    localStorage.removeItem(name);
+  }
+}
+
+function rate(el, name) {
+  let stars = prompt("Betyg 1-5?");
+  if (stars >= 1 && stars <= 5) {
+    localStorage.setItem(name + "_rating", stars);
+    el.textContent = "⭐".repeat(stars);
+  }
+}
+
+window.onload = function() {
+  document.querySelectorAll(".card").forEach(card => {
+    let name = card.querySelector(".btn").textContent.toLowerCase();
+    let favBtn = card.querySelector(".fav");
+    let starDiv = card.querySelector(".stars");
+
+    if (localStorage.getItem(name)) {
+      favBtn.textContent = "❤️";
+    }
+
+    let saved = localStorage.getItem(name + "_rating");
+    if (saved) {
+      starDiv.textContent = "⭐".repeat(saved);
+    }
+  });
+}
+</script>
+
+</body>
+</html>
